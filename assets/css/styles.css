@@ -560,10 +560,16 @@ button { cursor: pointer; outline: none; font-family: var(--font-main); transiti
 
 /* ── هيدر اللوح ── */
 .aiml-header {
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   padding: 11px 16px;
   background: linear-gradient(90deg, rgba(109,40,217,.16), rgba(99,102,241,.07), transparent);
   border-bottom: 1px solid rgba(139,92,246,.18);
+}
+.aiml-header-top {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 8px;
+}
+.aiml-header-ctrl {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
 }
 .aiml-title { font-weight: 900; font-size: .82rem; color: #c4b5fd; flex: 1; }
 

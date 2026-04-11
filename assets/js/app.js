@@ -101,19 +101,26 @@ function debounce(fn, delay=250){ let t=null; return (...args)=>{ if(t) clearTim
 function buildAIPanel(runFn, panelType) {
   const panel = el('div', { class: 'aiml-panel' });
 
-  // الهيدر
+  // الهيدر — صف العنوان
   const hdr = el('div', { class: 'aiml-header' });
-  hdr.appendChild(el('span', {}, '🤖'));
-  hdr.appendChild(el('span', { class: 'aiml-title' },
+  const titleRow = el('div', { class: 'aiml-header-top' });
+  titleRow.appendChild(el('span', {}, '🤖'));
+  titleRow.appendChild(el('span', { class: 'aiml-title' },
     panelType === 'stats' ? 'تفسير النتائج — نماذج الذكاء الاصطناعي'
                          : 'تحليل الرسم — نماذج الذكاء الاصطناعي'));
+  hdr.appendChild(titleRow);
+
+  // الصف الثاني: الشارات + الزر
+  const ctrlRow = el('div', { class: 'aiml-header-ctrl' });
   const badges = el('div', { class: 'aiml-badges' });
   [['nb','Naive Bayes'],['mlp','Neural Net'],['mc','Markov Chain']].forEach(([cls,txt])=>{
     badges.appendChild(el('span',{class:`aiml-badge ${cls}`},txt));
   });
-  hdr.appendChild(badges);
+  ctrlRow.appendChild(badges);
   const btn = el('button', { class: 'aiml-btn' }, '✨ شغّل النماذج');
-  hdr.appendChild(btn);
+  ctrlRow.appendChild(btn);
+  hdr.appendChild(ctrlRow);
+
   panel.appendChild(hdr);
 
   // الجسم
