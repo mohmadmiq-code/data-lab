@@ -181,13 +181,15 @@ function buildResultTabs(result) {
   function typewrite(element, text, speed) {
     element.textContent = '';
     let i = 0;
-    // أضف مؤشر الكتابة
-    const cursor = el('span', { class: 'tw-cursor' }, '|');
+    /* نستخدم textNode واحداً بدل node لكل حرف —
+       العربية تحتاج text run متصل لعرض الحروف بشكلها الصحيح */
+    const textNode = document.createTextNode('');
+    const cursor   = el('span', { class: 'tw-cursor' }, '|');
+    element.appendChild(textNode);
     element.appendChild(cursor);
     const interval = setInterval(() => {
       if (i < text.length) {
-        cursor.before(document.createTextNode(text[i]));
-        i++;
+        textNode.textContent = text.slice(0, ++i);
       } else {
         clearInterval(interval);
         cursor.remove();
