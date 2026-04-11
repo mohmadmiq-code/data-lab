@@ -410,22 +410,113 @@ button { cursor: pointer; outline: none; font-family: var(--font-main); transiti
   /* Plots */
   .plot-grid { grid-template-columns: 1fr; }
 
-  /* AI Panel mobile */
-  .aiml-tab-content { padding: 10px 12px; }
+  /* ══ إصلاح شامل للنص العربي في لوحة الذكاء الاصطناعي ══ */
+
+  /* السبب الرئيسي: overflow:hidden يقطع النص الملتف */
+  .aiml-panel {
+    overflow: visible;           /* نسمح للنص بالالتفاف بحرية */
+    border-radius: 14px;
+  }
+  .aiml-body {
+    overflow: hidden;            /* نحتاجها هنا فقط للزوايا */
+    border-radius: 0 0 14px 14px;
+  }
+
+  /* padding مناسب */
+  .aiml-tab-content {
+    padding: 12px;
+    overflow-wrap: anywhere;     /* كسر النص الطويل في أي موضع */
+    word-break: break-word;
+  }
   .aiml-header { padding: 9px 12px; gap: 6px; }
+  .aiml-header-top { margin-bottom: 6px; }
 
-  /* MLP grid — عمود واحد على الجوال */
+  /* النص العربي في كل عناصر اللوح */
+  .mc-output {
+    font-size: .80rem;
+    padding-right: 10px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: pre-wrap;
+    hyphens: auto;
+  }
+  .nb-result-text {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: .80rem;
+  }
+  .mlp-interp {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: .80rem;
+  }
+  .aiml-idle {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: .80rem;
+    padding: 12px;
+  }
+  .nb-confidence {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: .74rem;
+  }
+
+  /* MLP grid — عمود واحد */
   .mlp-scores { grid-template-columns: 1fr; }
+  .mlp-score-name {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
 
-  /* NB bars label — تقليل العرض */
-  .nb-bar-label { width: 120px; font-size: .68rem; }
+  /* NB bars — إصلاح عرض اللابيل الثابت 190px */
+  .nb-bar-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nb-bar-label {
+    width: auto;           /* بدل 190px الثابت */
+    max-width: 100%;
+    flex-shrink: 1;
+    font-size: .68rem;
+    text-align: right;
+    flex-basis: 100%;      /* يأخذ سطراً كاملاً */
+  }
+  .nb-bar-track { flex: 1; min-width: 60px; }
+  .nb-bar-pct { font-size: .68rem; }
 
-  /* Markov output */
-  .mc-output { font-size: .82rem; padding-right: 10px; }
+  /* الشارات */
+  .aiml-badge { font-size: .60rem; padding: 2px 6px; }
+  .aiml-badges { gap: 4px; }
 
   /* Code buttons */
   .code-btn-group { flex-wrap: wrap; }
   .code-btn { font-size: .75rem; padding: 6px 12px; }
+
+  /* section titles */
+  .section-title {
+    font-size: .92rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .plot-title {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    font-size: .86rem;
+  }
+
+  /* مقاييس KPI على الجوال */
+  .kpi .klabel {
+    font-size: .72rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* card عام */
+  .card {
+    overflow: visible !important;
+    isolation: isolate;
+  }
 }
 
 /* ══════════════════════════════════════════════════════════
@@ -559,7 +650,8 @@ button { cursor: pointer; outline: none; font-family: var(--font-main); transiti
   border: 1px solid rgba(139,92,246,.32);
   border-radius: 16px;
   background: linear-gradient(160deg, rgba(67,56,202,.10) 0%, rgba(15,23,42,.7) 100%);
-  overflow: hidden;
+  overflow: visible;     /* لا نقطع النص العربي */
+  isolation: isolate;    /* نحافظ على الزوايا الدائرية بدل overflow:hidden */
   transition: border-color .3s, box-shadow .3s;
 }
 .aiml-panel:hover { border-color: rgba(139,92,246,.55); box-shadow: 0 4px 28px rgba(109,40,217,.15); }
@@ -633,6 +725,7 @@ button { cursor: pointer; outline: none; font-family: var(--font-main); transiti
 /* Naive Bayes — أشرطة الاحتمالات */
 .nb-result-text {
   font-size: .83rem; color: #ddd6fe; line-height: 1.7; margin-bottom: 12px;
+  overflow-wrap: anywhere; word-break: break-word;
 }
 .nb-bars { display: flex; flex-direction: column; gap: 6px; }
 .nb-bar-row { display: flex; align-items: center; gap: 8px; }
@@ -679,13 +772,16 @@ button { cursor: pointer; outline: none; font-family: var(--font-main); transiti
 .mlp-overall-score { font-size: 1.4rem; font-weight: 900; color: #fde047; }
 .mlp-overall-label { font-size: .76rem; color: #a3a3a3; }
 .mlp-overall-grade { font-size: .82rem; font-weight: 900; color: #fbbf24; }
-.mlp-interp { font-size: .82rem; color: #fef9c3; line-height: 1.75; margin-top: 12px; }
+.mlp-interp { font-size: .82rem; color: #fef9c3; line-height: 1.75; margin-top: 12px; overflow-wrap: anywhere; word-break: break-word; }
 
 /* Markov — نص مولَّد */
 .mc-output {
   font-size: .875rem; color: #d1fae5; line-height: 1.9;
   border-right: 3px solid #34d399; padding-right: 14px;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
 }
 
 /* ── شريط إجمالي أسفل اللوح ── */
