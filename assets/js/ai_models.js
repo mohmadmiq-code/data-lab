@@ -657,14 +657,41 @@ function buildFullReport(varName, stats, grouped, nb, mlp, mc, chartType) {
 function buildPolygonReport(varName, stats, grouped, nb, mlp, mc) {
   const { n, mean, median, std_dev: std } = stats;
   const freqs = grouped?.table?.map(r=>r.freq) || [];
+  const mids  = grouped?.table?.map(r=>r.mid)  || [];
+
+  // حساب القمم
   let peaks = 0;
+  let peakMids = [];
   for (let i = 1; i < freqs.length - 1; i++) {
-    if (freqs[i] > freqs[i-1] && freqs[i] >= freqs[i+1]) peaks++;
+    if (freqs[i] > freqs[i-1] && freqs[i] >= freqs[i+1]) {
+      peaks++;
+      peakMids.push(mids[i] != null ? mids[i].toFixed(2) : '—');
+    }
   }
-  const peakText = peaks === 1 ? 'أحادي القمة (Unimodal)' : peaks === 2 ? 'ثنائي القمة (Bimodal)' : peaks > 2 ? 'متعدد القمم (Multimodal)' : 'ذو شكل منتظم';
+  const peakText = peaks === 1 ? 'أحادي القمة (Unimodal)'
+                 : peaks === 2 ? 'ثنائي القمة (Bimodal)'
+                 : peaks > 2   ? 'متعدد القمم (Multimodal)'
+                 : 'ذو شكل منتظم';
+
+  // حساب اتجاه المنحنى (صاعد/هابط/مختلط)
+  const first = freqs[0] || 0;
+  const last  = freqs[freqs.length - 1] || 0;
+  const trendDesc = first < last ? 'صاعداً نحو اليمين'
+                  : first > last ? 'هابطاً نحو اليمين'
+                  : 'متوازناً بين الطرفين';
+
+  // بناء وصف بصري للمضلع التكراري بناءً على شكله الفعلي
+  const peakLocDesc = peakMids.length > 0
+    ? ` عند القيم التقريبية [${peakMids.join('، ')}]`
+    : '';
+
+  const polygonVisualDesc =
+    `يرسم المضلع التكراري لمتغير "${varName}" منحنىً ${trendDesc}، ` +
+    `ويكشف عن توزيع ${peakText}${peakLocDesc}. ` +
+    `تُوضّح نقاط الاتصال المنتصفات التكرارية لكل فئة، مما يُتيح تتبّع تدفق البيانات وتحولاتها بسلاسة بصرية لا تتوفر في المدرج التكراري.`;
 
   const lines = [
-    mc,
+    polygonVisualDesc,
     `◈ تصنيف Naive Bayes: "${nb.label}" بثقة ${pct(nb.confidence)}`,
     `◈ شكل المنحنى المُكتشَف: ${peakText} (عدد القمم: ${peaks || 1})`,
     `◈ الشبكة العصبية: جودة البيانات ${pct(mlp.scores['جودة البيانات'])} | تجانس التوزيع ${pct(mlp.scores['تجانس التوزيع'])}`,
