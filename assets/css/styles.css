@@ -410,106 +410,133 @@ button { cursor: pointer; outline: none; font-family: var(--font-main); transiti
   /* Plots */
   .plot-grid { grid-template-columns: 1fr; }
 
-  /* ══ إصلاح شامل للنص العربي في لوحة الذكاء الاصطناعي ══ */
+  /* ══ إصلاح النص العربي ══
+     المشكلة: overflow-wrap:anywhere و word-break:break-word
+     يكسران الكلمات العربية المتصلة في منتصفها.
+     الحل: نستخدم overflow-wrap:break-word فقط (يكسر عند الفراغات)
+     ونزيل word-break تماماً عن النصوص العربية
+  ══════════════════════════════════════════════════════════ */
 
-  /* السبب الرئيسي: overflow:hidden يقطع النص الملتف */
+  /* اللوح الرئيسي */
   .aiml-panel {
-    overflow: visible;           /* نسمح للنص بالالتفاف بحرية */
+    overflow: visible;
     border-radius: 14px;
   }
   .aiml-body {
-    overflow: hidden;            /* نحتاجها هنا فقط للزوايا */
+    overflow: hidden;
     border-radius: 0 0 14px 14px;
   }
 
-  /* padding مناسب */
+  /* محتوى التبويب */
   .aiml-tab-content {
     padding: 12px;
-    overflow-wrap: anywhere;     /* كسر النص الطويل في أي موضع */
-    word-break: break-word;
+    overflow-wrap: break-word;   /* يكسر عند الفراغات فقط */
+    /* لا word-break — يكسر الحروف العربية */
   }
-  .aiml-header { padding: 9px 12px; gap: 6px; }
-  .aiml-header-top { margin-bottom: 6px; }
 
-  /* النص العربي في كل عناصر اللوح */
+  /* ── Markov Chain — النص الرئيسي ── */
   .mc-output {
-    font-size: .80rem;
+    font-size: .82rem;
     padding-right: 10px;
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    white-space: pre-wrap;
-    hyphens: auto;
+    white-space: normal;         /* بدل pre-wrap — يلتف طبيعياً */
+    overflow-wrap: break-word;
+    direction: rtl;
+    text-align: right;
+    line-height: 2;
   }
+
+  /* ── Naive Bayes ── */
   .nb-result-text {
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
     font-size: .80rem;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.9;
   }
-  .mlp-interp {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    font-size: .80rem;
-  }
-  .aiml-idle {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    font-size: .80rem;
-    padding: 12px;
-  }
-  .nb-confidence {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-    font-size: .74rem;
-  }
-
-  /* MLP grid — عمود واحد */
-  .mlp-scores { grid-template-columns: 1fr; }
-  .mlp-score-name {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-  }
-
-  /* NB bars — إصلاح عرض اللابيل الثابت 190px */
+  .nb-bars { gap: 8px; }
   .nb-bar-row {
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 4px;
   }
   .nb-bar-label {
-    width: auto;           /* بدل 190px الثابت */
-    max-width: 100%;
+    width: 100%;             /* سطر كامل للعنوان */
     flex-shrink: 1;
-    font-size: .68rem;
+    font-size: .70rem;
     text-align: right;
-    flex-basis: 100%;      /* يأخذ سطراً كاملاً */
+    direction: rtl;
   }
   .nb-bar-track { flex: 1; min-width: 60px; }
-  .nb-bar-pct { font-size: .68rem; }
+  .nb-bar-pct   { font-size: .68rem; }
+  .nb-confidence {
+    overflow-wrap: break-word;
+    font-size: .74rem;
+    direction: rtl;
+    text-align: right;
+  }
 
-  /* الشارات */
-  .aiml-badge { font-size: .60rem; padding: 2px 6px; }
-  .aiml-badges { gap: 4px; }
+  /* ── Neural Net ── */
+  .mlp-scores   { grid-template-columns: 1fr; }
+  .mlp-score-name {
+    overflow-wrap: break-word;
+    direction: rtl;
+    text-align: right;
+  }
+  .mlp-interp {
+    overflow-wrap: break-word;
+    font-size: .80rem;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.9;
+  }
+
+  /* Idle message */
+  .aiml-idle {
+    overflow-wrap: break-word;
+    font-size: .80rem;
+    padding: 12px;
+    direction: rtl;
+    text-align: right;
+  }
+
+  /* الشارات في الهيدر */
+  .aiml-header  { padding: 9px 12px; gap: 6px; }
+  .aiml-header-top { margin-bottom: 6px; }
+  .aiml-badge   { font-size: .60rem; padding: 2px 6px; }
+  .aiml-badges  { gap: 4px; }
+
+  /* الفوتر — يلتف بدل القطع */
+  .aiml-footer        { flex-wrap: wrap; gap: 4px; }
+  .aiml-footer-models {
+    white-space: normal;
+    overflow-wrap: break-word;
+    font-size: .68rem;
+    text-align: right;
+    direction: rtl;
+  }
+  .aiml-footer-text { font-size: .68rem; }
 
   /* Code buttons */
   .code-btn-group { flex-wrap: wrap; }
   .code-btn { font-size: .75rem; padding: 6px 12px; }
 
-  /* section titles */
+  /* Section & plot titles */
   .section-title {
     font-size: .92rem;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
+    direction: rtl;
+    text-align: right;
   }
   .plot-title {
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
     font-size: .86rem;
+    direction: rtl;
   }
 
-  /* مقاييس KPI على الجوال */
+  /* KPI labels */
   .kpi .klabel {
     font-size: .72rem;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    overflow-wrap: break-word;
+    direction: rtl;
   }
 
   /* card عام */
@@ -725,7 +752,7 @@ button { cursor: pointer; outline: none; font-family: var(--font-main); transiti
 /* Naive Bayes — أشرطة الاحتمالات */
 .nb-result-text {
   font-size: .83rem; color: #ddd6fe; line-height: 1.7; margin-bottom: 12px;
-  overflow-wrap: anywhere; word-break: break-word;
+  overflow-wrap: break-word; direction: rtl; text-align: right;
 }
 .nb-bars { display: flex; flex-direction: column; gap: 6px; }
 .nb-bar-row { display: flex; align-items: center; gap: 8px; }
@@ -772,15 +799,16 @@ button { cursor: pointer; outline: none; font-family: var(--font-main); transiti
 .mlp-overall-score { font-size: 1.4rem; font-weight: 900; color: #fde047; }
 .mlp-overall-label { font-size: .76rem; color: #a3a3a3; }
 .mlp-overall-grade { font-size: .82rem; font-weight: 900; color: #fbbf24; }
-.mlp-interp { font-size: .82rem; color: #fef9c3; line-height: 1.75; margin-top: 12px; overflow-wrap: anywhere; word-break: break-word; }
+.mlp-interp { font-size: .82rem; color: #fef9c3; line-height: 1.75; margin-top: 12px; overflow-wrap: break-word; direction: rtl; text-align: right; }
 
 /* Markov — نص مولَّد */
 .mc-output {
   font-size: .875rem; color: #d1fae5; line-height: 1.9;
   border-right: 3px solid #34d399; padding-right: 14px;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  overflow-wrap: break-word;   /* يكسر عند الفراغات لا داخل الكلمة */
+  direction: rtl;
+  text-align: right;
   max-width: 100%;
 }
 
