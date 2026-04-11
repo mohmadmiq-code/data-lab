@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>STAT 102 | Data Lab</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/plotly.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+</head>
+<body>
+
+<!-- Animated background orbs -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<header class="ksu-header">
+  <div class="ksu-header-inner">
+    <div class="brand-left">
+      <div class="small-label">STAT 102</div>
+      <div id="headerTitle" class="title">مختبر البيانات | Data Lab</div>
+      <div id="headerSubtitle" class="subtitle">اختر مجموعة البيانات، حدد المتغيرات، ثم شاهد التحليلات الإحصائية والرسوم البيانية</div>
+    </div>
+
+    <div class="brand-center">
+      <div class="ai-header-chip">
+        <span>🤖</span>
+        <span>AI Powered</span>
+      </div>
+      <div class="ai-badge" title="Data Lab">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M8 8a4 4 0 1 1 8 0v4a4 4 0 1 1-8 0V8Z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="brand-right">
+      <div class="ar">جامعة الملك سعود</div>
+      <div class="en">King Saud University</div>
+      <div class="line">
+        <span class="ar-small">السنة الأولى المشتركة</span>
+        <span class="sep">|</span>
+        <span class="en-small">First-Year Common Program</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="grid">
+
+    <section class="card">
+
+      <div class="row row-between">
+        <h3 class="h6">١️⃣ اختيار مجموعة البيانات</h3>
+        <div class="badge">CSV</div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label class="label">مجموعة البيانات</label>
+        <select id="datasetSelect"></select>
+        <div id="datasetDesc" class="muted" style="margin-top:8px;"></div>
+      </div>
+
+      <div id="uploadPanel" style="display:none;margin-top:12px;">
+        <label class="label">رفع ملف CSV من جهازك</label>
+        <input id="csvFileInput" type="file" accept=".csv,text/csv">
+        <div class="muted" style="margin-top:6px;">سيتم تحميل الملف بالكامل داخل المتصفح فقط (بدون رفعه لأي سيرفر).</div>
+      </div>
+
+      <div class="hr"></div>
+
+      <h3 class="h6">٢️⃣ اختيار المتغيرات للتحليل</h3>
+
+      <div style="margin-top:12px;">
+        <label class="label">المتغير X</label>
+        <select id="xSelect"></select>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label class="label">المتغير Y (للتحليلات ثنائية المتغيرات)</label>
+        <select id="ySelect"></select>
+      </div>
+
+      <div class="hr"></div>
+
+      <h3 class="h6">٣️⃣ اختيار الحسابات الإحصائية (متعددة الاختيار)</h3>
+
+      <div class="checks" style="margin-top:12px;">
+        <label class="check"><input id="optCentral" type="checkbox" checked><span>مقاييس النزعة المركزية (المتوسط، الوسيط، المنوال)</span></label>
+        <label class="check"><input id="optDispersion" type="checkbox" checked><span>مقاييس التشتت (التباين، الانحراف المعياري، المدى)</span></label>
+        <label class="check"><input id="optPosition" type="checkbox" checked><span>مقاييس الموضع (الربيعات والمئينات)</span></label>
+        <label class="check"><input id="optRegression" type="checkbox"><span>معادلة الانحدار الخطي ومعامل الارتباط</span></label>
+      </div>
+
+      <div id="positionControls" style="margin-top:12px;">
+        <div class="row" style="gap:10px;">
+          <div style="flex:1;min-width:170px;">
+            <label class="label">نوع القياس</label>
+            <select id="posType">
+              <option value="quartile">ربيع (Q)</option>
+              <option value="percentile">مئين (P)</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:170px;">
+            <label class="label">القيمة r</label>
+            <input id="posR" type="number" min="1" value="1">
+          </div>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <h3 class="h6">٤️⃣ اختيار الرسوم البيانية (متعددة الاختيار)</h3>
+
+      <div class="checks" style="margin-top:12px;">
+        <label class="check"><input id="plotHist" type="checkbox" checked><span>المدرج التكراري (Histogram)</span></label>
+        <label class="check"><input id="plotPoly" type="checkbox"><span>المضلع التكراري</span></label>
+        <label class="check"><input id="plotOgive" type="checkbox"><span>مضلع التكرار المتجمع الصاعد</span></label>
+        <label class="check"><input id="plotBox" type="checkbox"><span>المخطط الصندوقي (Box-Plot)</span></label>
+        <label class="check"><input id="plotBar" type="checkbox"><span>أعمدة (Bar) للمتغيرات الوصفية</span></label>
+        <label class="check"><input id="plotPie" type="checkbox"><span>دائري (Pie) للمتغيرات الوصفية</span></label>
+        <label class="check"><input id="plotScatter" type="checkbox"><span>المخطط الانتشاري (Scatter Plot) مع خط الانحدار (يتطلب X و Y رقميين)</span></label>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label class="label">عدد الفئات (Bins)</label>
+        <input id="binsInput" type="number" min="3" max="30" value="10"/>
+      </div>
+
+      <div class="row" style="margin-top:12px;">
+        <button id="analyzeBtn" class="btn" style="flex:1;">⚡ تنفيذ التحليل</button>
+        <button id="resetBtn" class="btn btn-outline" style="flex:1;">مسح النتائج</button>
+      </div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="row row-between">
+          <h3 class="h6">معاينة البيانات</h3>
+          <div class="badges">
+            <span id="shapePill" class="badge"></span>
+            <span id="typesPill" class="badge" style="display:none;"></span>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <div style="flex:1;min-width:220px;">
+            <label class="label">بحث داخل البيانات</label>
+            <input id="tableSearch" placeholder="اكتب كلمة للبحث داخل الصفوف..." />
+          </div>
+          <div style="width:160px;">
+            <label class="label">حجم الصفحة</label>
+            <select id="pageSize">
+              <option value="10" selected>10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="sampleTable" style="margin-top:12px;"></div>
+
+        <div class="pager">
+          <div class="left">
+            <button id="prevPage" class="btn btn-outline">السابق</button>
+            <button id="nextPage" class="btn btn-outline">التالي</button>
+            <span id="pageInfo" class="info"></span>
+          </div>
+          <div class="right">
+            <button id="downloadCsvBtn" class="btn btn-outline">⬇ تنزيل CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultsArea" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Unified Modal (Steps + Code) -->
+<div id="stepsModal" class="modal-overlay" style="display:none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modalTitle">خطوات الحساب</h3>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<script src="assets/js/ai_models.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

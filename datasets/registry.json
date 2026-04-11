@@ -1,0 +1,73 @@
+[
+  {
+    "id": "titanic",
+    "name_ar": "تيتانيك (Titanic)",
+    "source": {
+      "kind": "competition",
+      "ref": "titanic",
+      "file_hint": "train.csv"
+    },
+    "csv": "data/titanic.csv",
+    "meta": "datasets/titanic.json"
+  },
+  {
+    "id": "iris",
+    "name_ar": "زهرة السوسن (Iris)",
+    "source": {
+      "kind": "dataset",
+      "ref": "uciml/iris"
+    },
+    "csv": "data/iris.csv",
+    "meta": "datasets/iris.json"
+  },
+  {
+    "id": "students_performance",
+    "name_ar": "أداء الطلاب (Students Performance)",
+    "source": {
+      "kind": "dataset",
+      "ref": "spscientist/students-performance-in-exams"
+    },
+    "csv": "data/students_performance.csv",
+    "meta": "datasets/students_performance.json"
+  },
+  {
+    "id": "medical_insurance",
+    "name_ar": "تكلفة التأمين الطبي (Medical Insurance)",
+    "source": {
+      "kind": "dataset",
+      "ref": "mirichoi0218/insurance"
+    },
+    "csv": "data/medical_insurance.csv",
+    "meta": "datasets/medical_insurance.json"
+  },
+  {
+    "id": "heart_disease",
+    "name_ar": "أمراض القلب (Heart Disease UCI)",
+    "source": {
+      "kind": "dataset",
+      "ref": "johnsmith88/heart-disease-dataset"
+    },
+    "csv": "data/heart_disease.csv",
+    "meta": "datasets/heart_disease.json"
+  },
+  {
+    "id": "mall_customers",
+    "name_ar": "عملاء المول (Mall Customers)",
+    "source": {
+      "kind": "dataset",
+      "ref": "vjchoudhary7/customer-segmentation-tutorial-in-python"
+    },
+    "csv": "data/mall_customers.csv",
+    "meta": "datasets/mall_customers.json"
+  },
+  {
+    "id": "netflix_titles",
+    "name_ar": "نتفلكس: عناوين الأفلام والمسلسلات (Netflix Titles)",
+    "source": {
+      "kind": "dataset",
+      "ref": "shivamb/netflix-shows"
+    },
+    "csv": "data/netflix_titles.csv",
+    "meta": "datasets/netflix_titles.json"
+  }
+]

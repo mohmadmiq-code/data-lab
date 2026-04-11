@@ -1,0 +1,31 @@
+{
+  "dataset_id": "mall_customers",
+  "description_ar": "خصائص عملاء (العمر/الدخل/مؤشر الإنفاق) لتحليل الشرائح.",
+  "columns": [
+    {
+      "name": "CustomerID",
+      "description_ar": "معرّف العميل.",
+      "type": "id"
+    },
+    {
+      "name": "Gender",
+      "description_ar": "الجنس.",
+      "type": "categorical"
+    },
+    {
+      "name": "Age",
+      "description_ar": "العمر.",
+      "type": "numeric"
+    },
+    {
+      "name": "Annual Income (k$)",
+      "description_ar": "الدخل السنوي (بالآلاف).",
+      "type": "numeric"
+    },
+    {
+      "name": "Spending Score (1-100)",
+      "description_ar": "مؤشر الإنفاق (1–100).",
+      "type": "numeric"
+    }
+  ]
+}

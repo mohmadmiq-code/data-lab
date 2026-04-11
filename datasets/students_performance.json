@@ -1,0 +1,46 @@
+{
+  "dataset_id": "students_performance",
+  "description_ar": "خصائص ديموغرافية وتعليمية للطلاب مع درجاتهم في ثلاث مواد.",
+  "columns": [
+    {
+      "name": "gender",
+      "description_ar": "جنس الطالب/الطالبة.",
+      "type": "categorical"
+    },
+    {
+      "name": "race/ethnicity",
+      "description_ar": "مجموعة/خلفية الطالب (رمز).",
+      "type": "categorical"
+    },
+    {
+      "name": "parental level of education",
+      "description_ar": "مستوى تعليم الوالدين.",
+      "type": "categorical"
+    },
+    {
+      "name": "lunch",
+      "description_ar": "نوع وجبة الغداء (قياسي/مدعوم).",
+      "type": "categorical"
+    },
+    {
+      "name": "test preparation course",
+      "description_ar": "هل أكمل دورة تحضيرية للاختبار؟",
+      "type": "categorical"
+    },
+    {
+      "name": "math score",
+      "description_ar": "درجة الرياضيات (0–100).",
+      "type": "numeric"
+    },
+    {
+      "name": "reading score",
+      "description_ar": "درجة القراءة (0–100).",
+      "type": "numeric"
+    },
+    {
+      "name": "writing score",
+      "description_ar": "درجة الكتابة (0–100).",
+      "type": "numeric"
+    }
+  ]
+}

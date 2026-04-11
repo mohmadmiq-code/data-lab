@@ -1,0 +1,76 @@
+{
+  "dataset_id": "heart_disease",
+  "description_ar": "متغيرات طبية لمرضى مع مؤشر وجود/عدم وجود مرض قلبي.",
+  "columns": [
+    {
+      "name": "age",
+      "description_ar": "العمر.",
+      "type": "numeric"
+    },
+    {
+      "name": "sex",
+      "description_ar": "الجنس (قد يكون 1/0 حسب الملف).",
+      "type": "categorical"
+    },
+    {
+      "name": "cp",
+      "description_ar": "نوع ألم الصدر (رمز).",
+      "type": "categorical"
+    },
+    {
+      "name": "trestbps",
+      "description_ar": "ضغط الدم أثناء الراحة.",
+      "type": "numeric"
+    },
+    {
+      "name": "chol",
+      "description_ar": "الكوليسترول (mg/dl).",
+      "type": "numeric"
+    },
+    {
+      "name": "fbs",
+      "description_ar": "سكر صائم > 120؟ (1/0).",
+      "type": "binary"
+    },
+    {
+      "name": "restecg",
+      "description_ar": "نتيجة تخطيط القلب أثناء الراحة (رمز).",
+      "type": "categorical"
+    },
+    {
+      "name": "thalach",
+      "description_ar": "أقصى نبض للقلب.",
+      "type": "numeric"
+    },
+    {
+      "name": "exang",
+      "description_ar": "ذبحة صدرية مع الجهد؟ (1/0).",
+      "type": "binary"
+    },
+    {
+      "name": "oldpeak",
+      "description_ar": "انخفاض ST مع الجهد مقارنة بالراحة.",
+      "type": "numeric"
+    },
+    {
+      "name": "slope",
+      "description_ar": "ميل ST peak (رمز).",
+      "type": "categorical"
+    },
+    {
+      "name": "ca",
+      "description_ar": "عدد الأوعية الرئيسية الملونة بالفلوروسكوبي.",
+      "type": "numeric"
+    },
+    {
+      "name": "thal",
+      "description_ar": "نتيجة الثال (رمز).",
+      "type": "categorical"
+    },
+    {
+      "name": "target",
+      "description_ar": "وجود مرض قلبي: 1 = نعم، 0 = لا (قد تختلف التسمية).",
+      "type": "binary"
+    }
+  ]
+}

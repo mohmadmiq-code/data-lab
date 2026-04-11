@@ -1,0 +1,41 @@
+{
+  "dataset_id": "medical_insurance",
+  "description_ar": "خصائص الأفراد وتكلفة التأمين الطبي/الفاتورة (charges).",
+  "columns": [
+    {
+      "name": "age",
+      "description_ar": "العمر (بالسنوات).",
+      "type": "numeric"
+    },
+    {
+      "name": "sex",
+      "description_ar": "الجنس.",
+      "type": "categorical"
+    },
+    {
+      "name": "bmi",
+      "description_ar": "مؤشر كتلة الجسم BMI.",
+      "type": "numeric"
+    },
+    {
+      "name": "children",
+      "description_ar": "عدد الأطفال/المعالين.",
+      "type": "numeric"
+    },
+    {
+      "name": "smoker",
+      "description_ar": "حالة التدخين (نعم/لا).",
+      "type": "categorical"
+    },
+    {
+      "name": "region",
+      "description_ar": "المنطقة الجغرافية (رمز).",
+      "type": "categorical"
+    },
+    {
+      "name": "charges",
+      "description_ar": "تكلفة التأمين/الفاتورة (عملة).",
+      "type": "numeric"
+    }
+  ]
+}

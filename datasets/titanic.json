@@ -1,0 +1,66 @@
+{
+  "dataset_id": "titanic",
+  "description_ar": "بيانات ركّاب سفينة تيتانيك، مع متغير يوضح ما إذا كان الراكب قد نجا أم لا.",
+  "columns": [
+    {
+      "name": "PassengerId",
+      "description_ar": "معرّف الراكب (رقم تسلسلي).",
+      "type": "id"
+    },
+    {
+      "name": "Survived",
+      "description_ar": "حالة النجاة: 1 = نجا، 0 = لم ينجُ.",
+      "type": "binary"
+    },
+    {
+      "name": "Pclass",
+      "description_ar": "درجة المقصورة/الطبقة الاجتماعية (1، 2، 3).",
+      "type": "categorical"
+    },
+    {
+      "name": "Name",
+      "description_ar": "اسم الراكب.",
+      "type": "text"
+    },
+    {
+      "name": "Sex",
+      "description_ar": "الجنس.",
+      "type": "categorical"
+    },
+    {
+      "name": "Age",
+      "description_ar": "العمر (بالسنوات).",
+      "type": "numeric"
+    },
+    {
+      "name": "SibSp",
+      "description_ar": "عدد الإخوة/الأزواج المرافقين على السفينة.",
+      "type": "numeric"
+    },
+    {
+      "name": "Parch",
+      "description_ar": "عدد الآباء/الأبناء المرافقين على السفينة.",
+      "type": "numeric"
+    },
+    {
+      "name": "Ticket",
+      "description_ar": "رقم التذكرة.",
+      "type": "text"
+    },
+    {
+      "name": "Fare",
+      "description_ar": "قيمة الأجرة المدفوعة للتذكرة.",
+      "type": "numeric"
+    },
+    {
+      "name": "Cabin",
+      "description_ar": "رمز المقصورة (قد يكون مفقوداً).",
+      "type": "text"
+    },
+    {
+      "name": "Embarked",
+      "description_ar": "ميناء الصعود إلى السفينة (رمز).",
+      "type": "categorical"
+    }
+  ]
+}

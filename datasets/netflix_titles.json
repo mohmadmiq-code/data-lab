@@ -1,0 +1,66 @@
+{
+  "dataset_id": "netflix_titles",
+  "description_ar": "عناوين نتفلكس مع خصائص مثل النوع/سنة الإصدار/البلد/التصنيف.",
+  "columns": [
+    {
+      "name": "show_id",
+      "description_ar": "معرّف العنوان.",
+      "type": "id"
+    },
+    {
+      "name": "type",
+      "description_ar": "نوع المحتوى (Movie/TV Show).",
+      "type": "categorical"
+    },
+    {
+      "name": "title",
+      "description_ar": "اسم العنوان.",
+      "type": "text"
+    },
+    {
+      "name": "director",
+      "description_ar": "المخرج (قد يكون مفقوداً).",
+      "type": "text"
+    },
+    {
+      "name": "cast",
+      "description_ar": "طاقم التمثيل (قد يكون مفقوداً).",
+      "type": "text"
+    },
+    {
+      "name": "country",
+      "description_ar": "بلد الإنتاج (قد يكون متعدد القيم).",
+      "type": "categorical"
+    },
+    {
+      "name": "date_added",
+      "description_ar": "تاريخ الإضافة إلى نتفلكس.",
+      "type": "date"
+    },
+    {
+      "name": "release_year",
+      "description_ar": "سنة الإصدار.",
+      "type": "numeric"
+    },
+    {
+      "name": "rating",
+      "description_ar": "التصنيف العمري.",
+      "type": "categorical"
+    },
+    {
+      "name": "duration",
+      "description_ar": "المدة (دقائق/مواسم).",
+      "type": "text"
+    },
+    {
+      "name": "listed_in",
+      "description_ar": "التصنيفات/الأنواع (قد تكون متعددة).",
+      "type": "categorical"
+    },
+    {
+      "name": "description",
+      "description_ar": "وصف مختصر.",
+      "type": "text"
+    }
+  ]
+}

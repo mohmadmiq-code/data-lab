@@ -1,0 +1,101 @@
+show_id,type,title,director,country,release_year,rating,duration
+s1,Movie,Dick Johnson Is Dead,Kirsten Johnson,United States,2020,PG-13,90 min
+s2,TV Show,Blood & Water,,South Africa,2021,TV-MA,2 Seasons
+s3,TV Show,Ganglands,Julien Leclercq,France,2021,TV-MA,1 Season
+s4,TV Show,Jailbirds New Orleans,,United States,2021,TV-MA,1 Season
+s5,TV Show,Kota Factory,,India,2021,TV-MA,2 Seasons
+s6,TV Show,Midnight Mass,Mike Flanagan,United States,2021,TV-MA,1 Season
+s7,Movie,My Little Pony: A New Generation,Robert Cullen,United States,2021,PG,91 min
+s8,Movie,Sankofa,Haile Gerima,United States,1993,TV-MA,125 min
+s9,TV Show,The Great British Baking Show,,United Kingdom,2021,TV-PG,9 Seasons
+s10,Movie,The Starling,Theodore Melfi,United States,2021,PG-13,104 min
+s11,TV Show,Vendetta: Truth Lies and The Mafia,,United Kingdom,2021,TV-MA,1 Season
+s12,TV Show,Bangkok Breaking,Kongkiat Khomsiri,Thailand,2021,TV-MA,1 Season
+s13,Movie,Je Suis Karl,Christian Schwochow,Germany,2021,TV-MA,127 min
+s14,Movie,Confessions of an Invisible Girl,Bruno Garotti,Brazil,2021,TV-PG,91 min
+s15,TV Show,Crime Stories: India Detectives,,India,2021,TV-MA,1 Season
+s16,Movie,Dear White People,Justin Simien,United States,2014,R,108 min
+s17,TV Show,Europe's Most Dangerous Man,,United Kingdom,2020,TV-MA,1 Season
+s18,Movie,Falsa identidad,,Mexico,2018,TV-MA,60 Seasons
+s19,TV Show,Intrusion,Adam Salky,United States,2021,TV-14,1 Season
+s20,Movie,Jaguar,Carlos Sedes,Spain,2021,TV-MA,92 min
+s21,Movie,Kate,Cedric Nicolas-Troyan,United States,2021,R,106 min
+s22,TV Show,Lucifer,Tom Kapinos,United States,2021,TV-14,6 Seasons
+s23,Movie,Nightbooks,David Yarovesky,United States,2021,PG,103 min
+s24,TV Show,Schumacher,Hanns-Bruno Kammertons,Germany,2021,TV-PG,1 Season
+s25,TV Show,Sharkdog,,United States,2021,TV-Y7,1 Season
+s26,TV Show,Safe,Daniel O'Hara,United Kingdom,2018,TV-MA,1 Season
+s27,Movie,How to Be a Cowboy,,United States,2021,TV-PG,88 min
+s28,Movie,Afterlife of the Party,Stephen Herek,United States,2021,PG,109 min
+s29,TV Show,D.P.,Han Jun-hee,South Korea,2021,TV-MA,1 Season
+s30,TV Show,Into the Night,Inti Calfat,Belgium,2020,TV-MA,2 Seasons
+s31,Movie,Intrusion,Adam Salky,United States,2021,TV-14,92 min
+s32,TV Show,Money Heist,Álex Pina,Spain,2021,TV-MA,5 Seasons
+s33,TV Show,Monsters Inside,Skye Borgman,United States,2021,TV-MA,1 Season
+s34,Movie,Motel Makeover,,Canada,2021,TV-G,80 min
+s35,TV Show,On My Block,,United States,2021,TV-14,4 Seasons
+s36,Movie,Worth,Sara Colangelo,United States,2021,PG-13,118 min
+s37,TV Show,Clickbait,Tony Ayres,Australia,2021,TV-MA,1 Season
+s38,Movie,Prey,Thomas Sieben,Germany,2021,TV-MA,92 min
+s39,TV Show,Sex Education,Ben Taylor,United Kingdom,2021,TV-MA,3 Seasons
+s40,Movie,The Guilty,Antoine Fuqua,United States,2021,R,90 min
+s41,TV Show,Squid Game,Hwang Dong-hyuk,South Korea,2021,TV-MA,1 Season
+s42,Movie,There's Someone Inside Your House,Patrick Kack-Brice,United States,2021,R,96 min
+s43,TV Show,You,Greg Berlanti,United States,2021,TV-MA,3 Seasons
+s44,Movie,Vivo,Kirk DeMicco,United States,2021,PG,95 min
+s45,TV Show,Sweet Tooth,Jim Mickle,United States,2021,TV-14,1 Season
+s46,Movie,Beckett,Ferdinando Cito Filomarino,United States,2021,TV-MA,108 min
+s47,TV Show,Brand New Cherry Flavor,Nick Antosca,United States,2021,TV-MA,1 Season
+s48,TV Show,Control Z,Diego Cherem,Mexico,2021,TV-MA,2 Seasons
+s49,Movie,Escape from Mogadishu,Ryoo Seung-wan,South Korea,2021,NR,121 min
+s50,TV Show,The Chair,Amanda Peet,United States,2021,TV-MA,1 Season
+s51,Movie,Sweet Girl,Brian Andrew Mendoza,United States,2021,R,110 min
+s52,TV Show,The Good Place,Michael Schur,United States,2020,TV-PG,4 Seasons
+s53,Movie,Untold,Chapman Way,United States,2021,TV-MA,120 min
+s54,TV Show,Virgin River,Sue Tenney,United States,2021,TV-14,3 Seasons
+s55,TV Show,The Witcher,Lauren Schmidt,United States,2021,TV-MA,2 Seasons
+s56,Movie,The Kissing Booth 3,Vince Marcello,United States,2021,TV-14,113 min
+s57,TV Show,Outer Banks,Josh Pate,United States,2021,TV-MA,2 Seasons
+s58,Movie,Army of the Dead,Zack Snyder,United States,2021,R,148 min
+s59,TV Show,Shadow and Bone,Eric Heisserer,United States,2021,TV-14,1 Season
+s60,Movie,Thunder Force,Ben Falcone,United States,2021,PG-13,107 min
+s61,TV Show,The Serpent,Tom Shankland,United Kingdom,2021,TV-MA,1 Season
+s62,Movie,Yes Day,Miguel Arteta,United States,2021,PG,86 min
+s63,TV Show,Behind Her Eyes,Erik Richter Strand,United Kingdom,2021,TV-MA,1 Season
+s64,TV Show,Firefly Lane,Maggie Friedman,United States,2021,TV-MA,1 Season
+s65,Movie,Malcolm & Marie,Sam Levinson,United States,2021,R,106 min
+s66,TV Show,Ginny & Georgia,Sarah Lampert,United States,2021,TV-14,1 Season
+s67,Movie,The White Tiger,Ramin Bahrani,India,2021,R,125 min
+s68,TV Show,Bridgerton,Chris Van Dusen,United States,2021,TV-MA,1 Season
+s69,TV Show,Cobra Kai,Jon Hurwitz,United States,2021,TV-14,4 Seasons
+s70,Movie,Don't Look Up,Adam McKay,United States,2021,R,138 min
+s71,TV Show,Emily in Paris,Darren Star,France,2021,TV-MA,2 Seasons
+s72,Movie,The Harder They Fall,Jeymes Samuel,United States,2021,R,139 min
+s73,TV Show,Maid,Molly Smith Metzler,United States,2021,TV-MA,1 Season
+s74,Movie,Red Notice,Rawson Marshall Thurber,United States,2021,PG-13,118 min
+s75,TV Show,Hellbound,Yeon Sang-ho,South Korea,2021,TV-MA,1 Season
+s76,Movie,The Power of the Dog,Jane Campion,New Zealand,2021,R,126 min
+s77,TV Show,Arcane,Pascal Charrue,France,2021,TV-14,1 Season
+s78,Movie,tick tick...BOOM!,Lin-Manuel Miranda,United States,2021,PG-13,115 min
+s79,TV Show,Tiger King,Eric Goode,United States,2020,TV-MA,2 Seasons
+s80,Movie,The Lost Daughter,Maggie Gyllenhaal,United States,2021,R,121 min
+s81,TV Show,Ozark,Bill Dubuque,United States,2022,TV-MA,4 Seasons
+s82,Movie,The Unforgivable,Nora Fingscheidt,United States,2021,R,112 min
+s83,TV Show,All of Us Are Dead,Lee Jae-kyoo,South Korea,2022,TV-MA,1 Season
+s84,Movie,Don't Look Up,Adam McKay,United States,2021,R,138 min
+s85,TV Show,Stranger Things,Matt Duffer,United States,2022,TV-14,4 Seasons
+s86,Movie,Glass Onion,Rian Johnson,United States,2022,PG-13,139 min
+s87,TV Show,Wednesday,Tim Burton,United States,2022,TV-14,1 Season
+s88,Movie,All Quiet on the Western Front,Edward Berger,Germany,2022,R,148 min
+s89,TV Show,The Sandman,Neil Gaiman,United States,2022,TV-MA,1 Season
+s90,Movie,Blonde,Andrew Dominik,United States,2022,NC-17,166 min
+s91,TV Show,Dahmer,Ryan Murphy,United States,2022,TV-MA,1 Season
+s92,Movie,Guillermo del Toro's Pinocchio,Guillermo del Toro,United States,2022,PG,117 min
+s93,TV Show,The Crown,Peter Morgan,United Kingdom,2022,TV-MA,5 Seasons
+s94,Movie,Bullet Train,David Leitch,United States,2022,R,127 min
+s95,TV Show,1899,Baran bo Odar,Germany,2022,TV-MA,1 Season
+s96,Movie,Enola Holmes 2,Harry Bradbeer,United Kingdom,2022,PG-13,129 min
+s97,TV Show,The Recruit,Alexi Hawley,United States,2022,TV-MA,1 Season
+s98,Movie,White Noise,Noah Baumbach,United States,2022,R,136 min
+s99,TV Show,Alice in Borderland,Shinsuke Sato,Japan,2022,TV-MA,2 Seasons
+s100,Movie,Glass Onion,Rian Johnson,United States,2022,PG-13,139 min

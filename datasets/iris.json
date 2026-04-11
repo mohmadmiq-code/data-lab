@@ -1,0 +1,38 @@
+{
+  "dataset_id": "iris",
+  "description_ar": "قياسات لأجزاء زهرة السوسن لثلاثة أنواع مختلفة.",
+  "columns": [
+    {
+      "name": "sepal_length",
+      "description_ar": "طول السبلات (سم).",
+      "type": "numeric"
+    },
+    {
+      "name": "sepal_width",
+      "description_ar": "عرض السبلات (سم).",
+      "type": "numeric"
+    },
+    {
+      "name": "petal_length",
+      "description_ar": "طول البتلات (سم).",
+      "type": "numeric"
+    },
+    {
+      "name": "petal_width",
+      "description_ar": "عرض البتلات (سم).",
+      "type": "numeric"
+    },
+    {
+      "name": "species",
+      "description_ar": "نوع الزهرة.",
+      "type": "categorical"
+    }
+  ],
+  "aliases": {
+    "SepalLengthCm": "sepal_length",
+    "SepalWidthCm": "sepal_width",
+    "PetalLengthCm": "petal_length",
+    "PetalWidthCm": "petal_width",
+    "Species": "species"
+  }
+}
