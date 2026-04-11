@@ -50,6 +50,8 @@ async function fetchCSV(path){
 
 function makeTable(columns, rows){
   const wrap=el("div",{class:"table-wrap"});
+  wrap.style.maxWidth="100%";
+  wrap.style.overflowX="auto";
   const table=el("table",{class:"table-min"});
   const thead=el("thead"); const trh=el("tr");
   for(const c of columns) trh.appendChild(el("th",{},c));
@@ -73,6 +75,8 @@ function kpiBlock(items){
 
 function card(title, contentNode){
   const c=el("div",{class:"card"});
+  c.style.maxWidth="100%";
+  c.style.overflowX="hidden";
   c.appendChild(el("div",{class:"section-title"},title));
   c.appendChild(contentNode);
   return c;

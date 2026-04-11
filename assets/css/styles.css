@@ -170,6 +170,8 @@ body::after {
 /* ── Layout ── */
 .container { max-width: 1560px; margin: 0 auto; padding: 18px 18px 50px; position: relative; z-index: 1; }
 .grid { display: grid; grid-template-columns: 420px 1fr; gap: 18px; }
+/* منع الأعمدة من التمدد خارج حدودها بسبب المحتوى الواسع */
+.grid > * { min-width: 0; max-width: 100%; overflow-x: hidden; }
 @media (max-width: 1200px) { .grid { grid-template-columns: 1fr; } }
 @media (max-width: 768px) { .grid { gap: 12px; } .container { padding: 12px 12px 40px; } }
 
@@ -184,7 +186,11 @@ body::after {
   padding: 20px;
   transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
   direction: rtl; text-align: right;
-  position: relative; overflow: hidden;
+  position: relative;
+  /* لا نقطع overflow أفقياً — نترك الجداول تتمدد بالـ scroll الداخلي */
+  overflow: visible;
+  /* نحتاج clip للزوايا الدائرية فقط — نعوّضها بـ isolation */
+  isolation: isolate;
 }
 
 .card::before {
@@ -275,7 +281,7 @@ button { cursor: pointer; outline: none; font-family: var(--font-main); transiti
 .badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
 .badge { background: rgba(56,189,248,.1); color: var(--primary); border: 1px solid rgba(56,189,248,.2); padding: 5px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; white-space: nowrap; }
 
-.table-wrap { overflow: auto; border: 1px solid rgba(56,189,248,.14); border-radius: var(--radius-md); }
+.table-wrap { overflow-x: auto; overflow-y: visible; border: 1px solid rgba(56,189,248,.14); border-radius: var(--radius-md); max-width: 100%; }
 .table-min { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .87rem; }
 .table-min th, .table-min td { padding: 10px 14px; border-bottom: 1px solid rgba(56,189,248,.07); white-space: nowrap; vertical-align: top; }
 .table-min th { position: sticky; top: 0; background: rgba(10,20,50,.95); z-index: 1; font-weight: 900; color: var(--primary); border-bottom: 1px solid rgba(56,189,248,.18); font-size: .8rem; letter-spacing: .5px; }
