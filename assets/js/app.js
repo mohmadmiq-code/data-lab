@@ -303,7 +303,12 @@ function openModal(title, stepsData){
   $("modalTitle").textContent=title;
   const body=$("modalBody"); body.innerHTML="";
   for(const step of stepsData) body.appendChild(mathBox(step.title, step.lines));
-  $("stepsModal").style.display="flex"; document.body.style.overflow="hidden";
+  const scrollY = window.scrollY;
+  document.body.style.position='fixed';
+  document.body.style.top=`-${scrollY}px`;
+  document.body.style.width='100%';
+  document.body.dataset.scrollY = scrollY;
+  $("stepsModal").style.display="flex";
 }
 
 function openCodeModal(title, pythonCode, rCode){
@@ -335,7 +340,12 @@ function openCodeModal(title, pythonCode, rCode){
   tabR.onclick=()=>showPanel("r");
   showPanel("python");
 
-  $("stepsModal").style.display="flex"; document.body.style.overflow="hidden";
+  const scrollY = window.scrollY;
+  document.body.style.position='fixed';
+  document.body.style.top=`-${scrollY}px`;
+  document.body.style.width='100%';
+  document.body.dataset.scrollY = scrollY;
+  $("stepsModal").style.display="flex";
 }
 
 function buildCodePanel(code, lang, label){
@@ -357,7 +367,14 @@ function buildCodePanel(code, lang, label){
   return panel;
 }
 
-function closeModal(){ $("stepsModal").style.display="none"; document.body.style.overflow=""; }
+function closeModal(){
+  $("stepsModal").style.display="none";
+  const scrollY = parseInt(document.body.dataset.scrollY || '0');
+  document.body.style.position='';
+  document.body.style.top='';
+  document.body.style.width='';
+  window.scrollTo(0, scrollY);
+}
 
 document.addEventListener("click",(e)=>{ if(e.target.id==="stepsModal") closeModal(); });
 document.addEventListener("keydown",(e)=>{ if(e.key==="Escape") closeModal(); });

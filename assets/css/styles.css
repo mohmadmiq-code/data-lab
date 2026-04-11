@@ -384,9 +384,42 @@ button { cursor: pointer; outline: none; font-family: var(--font-main); transiti
 ::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,.38); }
 
 @media (max-width: 768px) {
-  .modal-content { max-height: 92vh; }
-  .modal-body { max-height: calc(92vh - 72px); }
+  /* Modal */
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .modal-content {
+    max-height: 92vh;
+    border-radius: 18px 18px 0 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .modal-body {
+    max-height: calc(92vh - 64px);
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* Plots */
   .plot-grid { grid-template-columns: 1fr; }
+
+  /* AI Panel mobile */
+  .aiml-tab-content { padding: 10px 12px; }
+  .aiml-header { padding: 9px 12px; gap: 6px; }
+
+  /* MLP grid — عمود واحد على الجوال */
+  .mlp-scores { grid-template-columns: 1fr; }
+
+  /* NB bars label — تقليل العرض */
+  .nb-bar-label { width: 120px; font-size: .68rem; }
+
+  /* Markov output */
+  .mc-output { font-size: .82rem; padding-right: 10px; }
+
+  /* Code buttons */
+  .code-btn-group { flex-wrap: wrap; }
+  .code-btn { font-size: .75rem; padding: 6px 12px; }
 }
 
 /* ══════════════════════════════════════════════════════════
